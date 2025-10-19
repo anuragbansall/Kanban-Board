@@ -7,15 +7,12 @@ function Board() {
     {
       id: "todo",
       title: "To Do",
-      tasks: [
-        { id: "1", title: "Setup React app" },
-        { id: "2", title: "Design layout" },
-      ],
+      tasks: [],
     },
     {
       id: "in-progress",
       title: "In Progress",
-      tasks: [{ id: "3", title: "Implement drag & drop" }],
+      tasks: [],
     },
     {
       id: "done",
@@ -26,6 +23,7 @@ function Board() {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState("");
   const [activeColumnId, setActiveColumnId] = useState(null);
+  const [draggingTask, setDraggingTask] = useState(null);
 
   const handleAddTaskClick = (columnId) => {
     setIsPopoverOpen(true);
@@ -77,6 +75,10 @@ function Board() {
           key={column.id}
           column={column}
           handleAddTaskClick={handleAddTaskClick}
+          setDraggingTask={setDraggingTask}
+          draggingTask={draggingTask}
+          setBoard={setBoard}
+          board={board}
         />
       ))}
     </div>
